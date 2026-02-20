@@ -50,7 +50,7 @@ def _group_words_into_phrases(segments: list[dict], gap_threshold: float = 1.5) 
             phrases.append({
                 "start": current[0].get("start", 0),
                 "end": current[-1].get("end", 0),
-                "text": "".join(w["text"] for w in current).strip(),
+                "text": " ".join(w["text"].strip() for w in current).strip(),
             })
             current = [seg]
         else:
@@ -60,7 +60,7 @@ def _group_words_into_phrases(segments: list[dict], gap_threshold: float = 1.5) 
         phrases.append({
             "start": current[0].get("start", 0),
             "end": current[-1].get("end", 0),
-            "text": "".join(w["text"] for w in current).strip(),
+            "text": " ".join(w["text"].strip() for w in current).strip(),
         })
 
     return phrases

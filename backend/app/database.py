@@ -42,7 +42,7 @@ async def connect_mongodb():
         else:
             print(f"Connected to existing MongoDB database: {settings.mongodb_db_name}")
         
-        print(f"MongoDB connection successful")
+        print("MongoDB connection successful")
         
     except Exception as e:
         error_msg = str(e)
