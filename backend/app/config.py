@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     # Security
     secret_key: str = "change-this-secret-key-in-production"
     algorithm: str = "HS256"
-    access_token_expire_minutes: int = 30
+    access_token_expire_minutes: int = 10080  # 7 days
     
     # MongoDB Configuration
     mongodb_url: str = "mongodb://localhost:27017"
@@ -44,10 +44,13 @@ class Settings(BaseSettings):
     upload_dir: str = "./uploads"
     max_upload_size_mb: int = 500
     
-    # AI Models Configuration
-    asr_model_name: str = "Qwen/Qwen2-Audio-7B-Instruct"
-    asr_model_path: str = "./models/qwen3-asr"
-    asr_device: str = "cuda"
+    # AI Models Configuration (mlx-qwen3-asr — Apple Silicon / MLX)
+    # Options: "Qwen/Qwen3-ASR-0.6B" (fast, ~1.2 GB) or "Qwen/Qwen3-ASR-1.7B" (accurate, ~3.4 GB)
+    asr_model_name: str = "Qwen/Qwen3-ASR-0.6B"
+    # Quantization bits: 4 (4.7x speedup, minimal WER increase) or 8 or 0 (fp16, no quantization)
+    asr_quantize_bits: int = 4
+    # Optional: HuggingFace token for pyannote speaker diarization model (gated repo)
+    pyannote_auth_token: str = ""
     
     # Local LLM Configuration
     llm_api_base: str = "http://localhost:11434/v1"

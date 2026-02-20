@@ -25,6 +25,12 @@ export default function DashboardLayout({
     }
   }, [status, router])
 
+  useEffect(() => {
+    if (session?.error === 'AccessTokenExpired') {
+      signOut({ callbackUrl: '/auth/signin' })
+    }
+  }, [session])
+
   if (status === 'loading') {
     return (
       <div className="min-h-screen bg-[#F5F1EB] flex items-center justify-center">
