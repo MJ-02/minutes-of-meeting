@@ -14,7 +14,7 @@ interface Meeting {
   id: string
   title: string
   date: string
-  duration: number | null
+  duration: string | null
   status: 'pending' | 'processing' | 'completed' | 'failed'
   summary: string | null
   attendees: string[]
@@ -112,17 +112,21 @@ export default function DashboardPage() {
     })
   }
 
-  const formatDuration = (seconds: number | null) => {
-    if (!seconds) return '00:00'
-    const mins = Math.floor(seconds / 60)
-    const secs = seconds % 60
-    return `${mins}:${secs.toString().padStart(2, '0')}`
+  const formatDuration = (duration: string | null) => {
+    return duration ?? '00:00'
+  }
+
+  const parseDurationToSeconds = (duration: string | null): number => {
+    if (!duration) return 0
+    const [mins, secs] = duration.split(':').map(Number)
+    if (isNaN(mins) || isNaN(secs)) return 0
+    return mins * 60 + secs
   }
 
   const stats = {
     totalMeetings: meetings.length,
     completedMeetings: meetings.filter(m => m.status === 'completed').length,
-    totalHours: meetings.reduce((acc, m) => acc + (m.duration || 0), 0) / 3600,
+    totalHours: meetings.reduce((acc, m) => acc + parseDurationToSeconds(m.duration), 0) / 3600,
     thisWeek: meetings.filter(m => {
       const meetingDate = new Date(m.created_at)
       const weekAgo = new Date()

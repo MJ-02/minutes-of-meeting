@@ -13,7 +13,7 @@ interface Meeting {
   id: string
   title: string
   date: string
-  duration: number | null
+  duration: string | null
   status: 'pending' | 'processing' | 'completed' | 'failed'
   summary: string | null
   attendees: string[]
@@ -78,11 +78,8 @@ export default function MeetingsPage() {
     })
   }
 
-  const formatDuration = (seconds: number | null) => {
-    if (!seconds) return '00:00'
-    const mins = Math.floor(seconds / 60)
-    const secs = seconds % 60
-    return `${mins}:${secs.toString().padStart(2, '0')}`
+  const formatDuration = (duration: string | null) => {
+    return duration ?? '00:00'
   }
 
   const filteredMeetings = meetings.filter(meeting => {
